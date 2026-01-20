@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match dholki.in aesthetic with #651d1c as primary */
+  --background: oklch(0.98 0.01 15); /* Warm off-white background like dholki.in */
+  --foreground: oklch(0.2 0.05 15); /* Dark brown-red text */
+  --card: oklch(1 0 0); /* Pure white cards */
+  --card-foreground: oklch(0.3 0.05 15); /* Dark text on cards */
+  --popover: oklch(1 0 0); /* White popover */
+  --popover-foreground: oklch(0.3 0 0); /* Dark gray popover text */
+  --primary: #651d1c; /* Specific red color requested */
+  --primary-foreground: oklch(1 0 0); /* White text on primary */
+  --secondary: oklch(0.85 0.08 45); /* Warm orange secondary */
+  --secondary-foreground: oklch(0.2 0.05 15); /* Dark text on secondary */
+  --muted: oklch(0.95 0.02 15); /* Light warm muted background */
+  --muted-foreground: oklch(0.45 0.05 15); /* Muted brown text */
+  --accent: oklch(0.75 0.15 45); /* Orange accent */
+  --accent-foreground: oklch(1 0 0); /* White accent text */
+  --destructive: oklch(0.55 0.22 15); /* Red destructive */
+  --destructive-foreground: oklch(1 0 0); /* White destructive text */
+  --border: oklch(0.9 0.02 15); /* Light warm border */
+  --input: oklch(0.98 0.01 15); /* Light warm input background */
+  --ring: oklch(0.55 0.22 15 / 0.3); /* Red focus ring */
+  --chart-1: #651d1c; /* Primary red chart color */
+  --chart-2: oklch(0.75 0.15 45); /* Orange chart color */
+  --chart-3: oklch(0.65 0.18 60); /* Gold chart color */
+  --chart-4: oklch(0.45 0.12 330); /* Maroon chart color */
+  --chart-5: oklch(0.85 0.08 30); /* Light orange chart color */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.98 0.02 15); /* Light sidebar */
+  --sidebar-foreground: oklch(0.3 0 0); /* Dark sidebar text */
+  --sidebar-primary: #651d1c; /* Primary red sidebar */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White sidebar primary text */
+  --sidebar-accent: oklch(0.75 0.15 45); /* Orange sidebar accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White sidebar accent text */
+  --sidebar-border: oklch(0.9 0.02 15); /* Light sidebar border */
+  --sidebar-ring: oklch(0.55 0.22 15 / 0.3); /* Red sidebar ring */
+
+  /* Updated gradient variables to match dholki.in warm aesthetic */
+  --gradient-primary: linear-gradient(135deg, #651d1c 0%, #8b2a28 100%);
+  --gradient-secondary: linear-gradient(135deg, #651d1c 0%, #ea580c 100%);
+  --gradient-hero: linear-gradient(135deg, #651d1c 0%, #7c2d12 25%, #9a3412 50%, #c2410c 75%, #ea580c 100%);
+  --gradient-card: linear-gradient(135deg, rgba(101, 29, 28, 0.05) 0%, rgba(234, 88, 12, 0.05) 100%);
+  --gradient-warm: linear-gradient(135deg, #fef7ed 0%, #fed7aa 50%, #fdba74 100%);
+}
+
+.dark {
+  /* Updated dark mode colors to maintain warm dholki.in aesthetic */
+  --background: oklch(0.08 0.02 15); /* Dark warm background */
+  --foreground: oklch(0.95 0 0); /* Light text */
+  --card: oklch(0.12 0.02 15); /* Dark warm card */
+  --card-foreground: oklch(0.95 0 0); /* Light card text */
+  --popover: oklch(0.08 0.02 15); /* Dark popover */
+  --popover-foreground: oklch(0.95 0 0); /* Light popover text */
+  --primary: #8b2a28; /* Lighter version of #651d1c for dark mode */
+  --primary-foreground: oklch(1 0 0); /* White primary text */
+  --secondary: oklch(0.8 0.15 45); /* Brighter orange for dark mode */
+  --secondary-foreground: oklch(0.1 0 0); /* Dark secondary text */
+  --muted: oklch(0.15 0.02 15); /* Dark warm muted */
+  --muted-foreground: oklch(0.7 0 0); /* Light muted text */
+  --accent: oklch(0.8 0.15 45); /* Bright orange accent */
+  --accent-foreground: oklch(0.1 0 0); /* Dark accent text */
+  --destructive: oklch(0.65 0.22 15); /* Bright red destructive */
+  --destructive-foreground: oklch(1 0 0); /* White destructive text */
+  --border: oklch(0.2 0.02 15); /* Dark warm border */
+  --input: oklch(0.15 0.02 15); /* Dark warm input */
+  --ring: oklch(0.65 0.22 15 / 0.3); /* Bright red ring */
+  --chart-1: #8b2a28; /* Lighter primary red for dark mode */
+  --chart-2: oklch(0.8 0.15 45); /* Bright orange chart */
+  --chart-3: oklch(0.75 0.18 60); /* Bright gold chart */
+  --chart-4: oklch(0.55 0.12 330); /* Bright maroon chart */
+  --chart-5: oklch(0.9 0.08 30); /* Very light orange chart */
+  --sidebar: oklch(0.12 0.02 15); /* Dark warm sidebar */
+  --sidebar-foreground: oklch(0.95 0 0); /* Light sidebar text */
+  --sidebar-primary: #8b2a28; /* Lighter primary red for dark sidebar */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White sidebar primary text */
+  --sidebar-accent: oklch(0.8 0.15 45); /* Bright orange sidebar accent */
+  --sidebar-accent-foreground: oklch(0.1 0 0); /* Dark sidebar accent text */
+  --sidebar-border: oklch(0.2 0.02 15); /* Dark warm sidebar border */
+  --sidebar-ring: oklch(0.65 0.22 15 / 0.3); /* Bright red sidebar ring */
+
+  /* Dark mode gradient variations */
+  --gradient-primary: linear-gradient(135deg, #8b2a28 0%, #b8342f 100%);
+  --gradient-secondary: linear-gradient(135deg, #8b2a28 0%, #ea580c 100%);
+  --gradient-hero: linear-gradient(135deg, #8b2a28 0%, #9a3412 25%, #c2410c 50%, #ea580c 75%, #f97316 100%);
+  --gradient-card: linear-gradient(135deg, rgba(139, 42, 40, 0.1) 0%, rgba(234, 88, 12, 0.1) 100%);
+  --gradient-warm: linear-gradient(135deg, #1c1917 0%, #292524 50%, #44403c 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added utility classes for custom gradients */
+@layer utilities {
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Added dholki.in inspired shadow and glow effects */
+  .shadow-warm {
+    box-shadow: 0 10px 25px -3px rgba(101, 29, 28, 0.1), 0 4px 6px -2px rgba(101, 29, 28, 0.05);
+  }
+
+  .shadow-warm-lg {
+    box-shadow: 0 25px 50px -12px rgba(101, 29, 28, 0.25), 0 10px 20px -5px rgba(101, 29, 28, 0.1);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(101, 29, 28, 0.3);
+  }
+
+  .glow-primary-lg {
+    box-shadow: 0 0 40px rgba(101, 29, 28, 0.4);
+  }
+
+  /* Added border gradient utilities */
+  .border-gradient-primary {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box, var(--gradient-primary) border-box;
+  }
+
+  .border-gradient-warm {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box, var(--gradient-warm) border-box;
+  }
+}
+
+/* Added custom animations for dholki.in style interactions */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(101, 29, 28, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(101, 29, 28, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(101, 29, 28, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
